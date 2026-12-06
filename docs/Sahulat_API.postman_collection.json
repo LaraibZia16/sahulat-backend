@@ -1,0 +1,373 @@
+{
+  "info": {
+    "name": "Sahulat Platform API (Enhanced Full-Stack Edition)",
+    "description": "Complete REST API collection for Sahulat — One App for Everyday Services, including Google OAuth, Password Recovery, Profile/Avatar Settings, Provider Availability Calendars, Customer Reviews, Public Highlights/Contact, and Admin CSV/PDF Reports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "providerProfileId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth & Profile",
+      "item": [
+        {
+          "name": "Get Public Auth Config",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/config" }
+        },
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Areeba Memon\",\n  \"email\": \"areeba.new@sahulat.pk\",\n  \"password\": \"Sahulat@2026\",\n  \"confirmPassword\": \"Sahulat@2026\",\n  \"role\": \"Customer\",\n  \"area\": \"DHA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"laraib.customer@sahulat.pk\",\n  \"password\": \"CustomerSahulat@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Continue with Google (Backend ID Token)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/google",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"idToken\": \"<google_id_token>\"\n}" }
+          }
+        },
+        {
+          "name": "Forgot Password (Gmail SMTP)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"laraib.customer@sahulat.pk\"\n}" }
+          }
+        },
+        {
+          "name": "Reset Password (Single-Use Token)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/reset-password",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<raw_reset_token>\",\n  \"newPassword\": \"NewSahulat@2026\",\n  \"confirmPassword\": \"NewSahulat@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/change-password",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"CustomerSahulat@2026\",\n  \"newPassword\": \"UpdatedSahulat@2026\",\n  \"confirmPassword\": \"UpdatedSahulat@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Current User (/me)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Profile Settings",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/auth/profile",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Laraib Khan\",\n  \"phone\": \"0300-1234567\",\n  \"area\": \"Clifton\",\n  \"address\": \"Block 4, Clifton\",\n  \"preferredLanguage\": \"English\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload Profile Avatar (Cloudinary)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/profile/avatar",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "avatar", "type": "file", "src": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Website & Services",
+      "item": [
+        {
+          "name": "Public Marketplace Highlights",
+          "request": { "method": "GET", "url": "{{baseUrl}}/services/highlights" }
+        },
+        {
+          "name": "List Services",
+          "request": { "method": "GET", "url": "{{baseUrl}}/services?category=Home+Services&area=DHA" }
+        },
+        {
+          "name": "Service Detail + Verified Providers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/services/S001?area=DHA" }
+        },
+        {
+          "name": "Submit Public Contact Inquiry",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/contact",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Saad Siddiqui\",\n  \"email\": \"saad@example.pk\",\n  \"category\": \"General Inquiry\",\n  \"subject\": \"Coverage question\",\n  \"message\": \"Do you provide plumbing inspections in PECHS?\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Providers & Availability",
+      "item": [
+        {
+          "name": "List Verified Providers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/providers/verified?area=DHA" }
+        },
+        {
+          "name": "Get Provider Availability Calendar (Public)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/providers/{{providerProfileId}}/availability?days=14" }
+        },
+        {
+          "name": "My Provider Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/providers/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update My Availability (Provider)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/providers/me/availability",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"timezone\": \"Asia/Karachi\",\n  \"blockedDates\": [\"2026-12-25\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Review Provider (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/providers/{{providerProfileId}}/review",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"decision\": \"Verified\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings & Reviews",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceId\": \"S001\",\n  \"providerProfileId\": \"{{providerProfileId}}\",\n  \"area\": \"DHA\",\n  \"address\": \"House 14-B, DHA Phase 6\",\n  \"scheduledAt\": \"2026-12-10T10:00:00+05:00\",\n  \"timeSlot\": \"10:00 AM - 12:00 PM\",\n  \"notes\": \"AC cooling check\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List My Bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Advance Booking Status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/status",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Accepted\"\n}" }
+          }
+        },
+        {
+          "name": "Public QR Tracking",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/public-track/SH-2026-0001" }
+        },
+        {
+          "name": "Submit Customer Review (Completed Booking Only)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/reviews",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"rating\": 5,\n  \"comment\": \"Punctual and thorough service.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Provider Reviews (Public)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reviews/provider/{{providerProfileId}}" }
+        },
+        {
+          "name": "Get My Received Reviews (Provider)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reviews/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wallet & Payments",
+      "item": [
+        {
+          "name": "Get Wallet & Ledger",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wallet",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Simulated Top-Up",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wallet/topup",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"amountPkr\": 5000\n}" }
+          }
+        },
+        {
+          "name": "Idempotent Booking Payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wallet/pay/{{bookingId}}",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Idempotency-Key", "value": "sahulat-pay-unique-key-001" }
+            ]
+          }
+        },
+        {
+          "name": "Get Payment Receipt",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wallet/receipts/{{bookingId}}",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications & Admin",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Mark All Notifications Read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notifications/read-all",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Admin Analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/analytics",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Export Admin Report (CSV or PDF)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/reports/export?type=bookings&format=csv&includeHistorical=true",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Cancel Booking (Triggers Refund if Paid)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/status",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Cancelled\",\n  \"reason\": \"Customer requested cancellation\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}

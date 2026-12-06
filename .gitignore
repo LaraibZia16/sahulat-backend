@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel
+coverage/
+uploads/
+*.log
+.DS_Store

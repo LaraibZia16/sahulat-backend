@@ -1,0 +1,37 @@
+{
+  "name": "sahulat-backend",
+  "version": "1.0.0",
+  "description": "Sahulat — One App for Everyday Services REST API & Socket.IO Backend (FemHack 2026 MWAD Final)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "seed": "node scripts/seed.js",
+    "import-data": "node scripts/importDataPack.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.9.0",
+    "cors": "^2.8.6",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.3.2",
+    "google-auth-library": "^11.3.4",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.4.1",
+    "multer": "^2.1.1",
+    "nodemailer": "^10.6.3",
+    "pdfkit": "^0.17.1",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.3"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}
